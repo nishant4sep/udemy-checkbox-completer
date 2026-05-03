@@ -1,0 +1,33 @@
+{
+  "name": "udemy-checkbox-completer",
+  "version": "1.3.0",
+  "description": "Automatically marks all Udemy lectures as complete. Browser extension, userscript, and bookmarklet versions included.",
+  "author": "Your Name",
+  "license": "MIT",
+  "homepage": "https://github.com/yourusername/udemy-checkbox-completer",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/udemy-checkbox-completer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/udemy-checkbox-completer/issues"
+  },
+  "keywords": [
+    "udemy", "automation", "browser-extension", "tampermonkey",
+    "userscript", "bookmarklet", "course", "completion"
+  ],
+  "scripts": {
+    "build:bookmarklet": "node scripts/build-bookmarklet.js",
+    "build:extension":   "node scripts/build-extension.js",
+    "build":             "npm run build:bookmarklet && npm run build:extension",
+    "lint":              "eslint src/ userscript/ bookmarklet/ extension/",
+    "test":              "node scripts/test-selectors.js"
+  },
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "terser": "^5.30.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

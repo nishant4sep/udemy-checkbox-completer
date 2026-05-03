@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UCC Settings</title>
+  <style>
+    :root {
+      --bg: #0f0f1a; --surface: #1a1a2e; --border: #2a2a45;
+      --accent: #7c3aed; --accent2: #a78bfa;
+      --text: #e2d9f3; --muted: #8b7fb8;
+      --green: #16a34a; --font: 'Courier New', ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: var(--font); font-size: 13px;
+      max-width: 560px; margin: 0 auto; padding: 32px 20px;
+    }
+    h1 { font-size: 18px; margin-bottom: 6px; }
+    .sub { color: var(--muted); font-size: 11px; margin-bottom: 28px; }
+    .section { margin-bottom: 28px; }
+    .section-title {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--accent2); margin-bottom: 10px;
+      border-bottom: 1px solid var(--border); padding-bottom: 6px;
+    }
+    .field {
+      display: grid; grid-template-columns: 1fr auto;
+      align-items: center; gap: 12px;
+      padding: 10px 12px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; margin-bottom: 6px;
+    }
+    .field label { display: block; }
+    .field .label-text { font-size: 13px; }
+    .field .label-sub  { font-size: 10px; color: var(--muted); margin-top: 2px; }
+    input[type="number"] {
+      width: 80px; padding: 5px 8px;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 6px; color: var(--text);
+      font-family: var(--font); font-size: 13px; text-align: right;
+    }
+    input[type="number"]:focus {
+      outline: none; border-color: var(--accent);
+    }
+    .btn-save {
+      margin-top: 10px; padding: 10px 24px;
+      background: var(--accent); border: none;
+      border-radius: 8px; color: white;
+      font-family: var(--font); font-size: 13px;
+      font-weight: 700; cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-save:hover { background: #6d28d9; }
+    .saved-msg {
+      display: none; margin-left: 12px;
+      color: var(--green); font-size: 12px;
+    }
+    .saved-msg.show { display: inline; }
+    .reset-btn {
+      background: none; border: 1px solid var(--border);
+      color: var(--muted); padding: 8px 16px;
+      border-radius: 8px; font-family: var(--font);
+      font-size: 12px; cursor: pointer; margin-left: 8px;
+    }
+    .reset-btn:hover { border-color: var(--accent); color: var(--text); }
+  </style>
+</head>
+<body>
+  <h1>☑ UCC Settings</h1>
+  <p class="sub">Configure Udemy Checkbox Completer behavior. Changes apply on next run.</p>
+
+  <div class="section">
+    <div class="section-title">Timing</div>
+    <div class="field">
+      <label>
+        <div class="label-text">Click Delay</div>
+        <div class="label-sub">ms between each checkbox click</div>
+      </label>
+      <input type="number" id="clickDelay" min="50" max="2000" value="180">
+    </div>
+    <div class="field">
+      <label>
+        <div class="label-text">Scroll Delay</div>
+        <div class="label-sub">ms after scrollIntoView, before click</div>
+      </label>
+      <input type="number" id="scrollDelay" min="20" max="500" value="80">
+    </div>
+    <div class="field">
+      <label>
+        <div class="label-text">Section Expand Delay</div>
+        <div class="label-sub">ms between section-expand attempts</div>
+      </label>
+      <input type="number" id="expandDelay" min="100" max="2000" value="400">
+    </div>
+    <div class="field">
+      <label>
+        <div class="label-text">Scroll Step Delay</div>
+        <div class="label-sub">ms between each lazy-load scroll step</div>
+      </label>
+      <input type="number" id="scrollStepDelay" min="30" max="500" value="100">
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Scrolling</div>
+    <div class="field">
+      <label>
+        <div class="label-text">Scroll Steps</div>
+        <div class="label-sub">Number of scroll increments for lazy-loading</div>
+      </label>
+      <input type="number" id="scrollSteps" min="20" max="500" value="130">
+    </div>
+    <div class="field">
+      <label>
+        <div class="label-text">Scroll Step Size (px)</div>
+        <div class="label-sub">Pixels to scroll per step</div>
+      </label>
+      <input type="number" id="scrollStepSize" min="200" max="5000" value="1900">
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Behavior</div>
+    <div class="field">
+      <label>
+        <div class="label-text">Expand Retries</div>
+        <div class="label-sub">How many times to retry expanding collapsed sections</div>
+      </label>
+      <input type="number" id="expandRetries" min="1" max="30" value="10">
+    </div>
+    <div class="field">
+      <label>
+        <div class="label-text">Re-scan Interval</div>
+        <div class="label-sub">Re-scan DOM every N completions (0 = off)</div>
+      </label>
+      <input type="number" id="rescanInterval" min="0" max="200" value="50">
+    </div>
+  </div>
+
+  <button class="btn-save" id="saveBtn">Save Settings</button>
+  <button class="reset-btn" id="resetBtn">Reset Defaults</button>
+  <span class="saved-msg" id="savedMsg">✓ Saved!</span>
+
+  <script src="options.js"></script>
+</body>
+</html>
